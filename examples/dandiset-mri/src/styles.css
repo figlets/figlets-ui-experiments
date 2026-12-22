@@ -1,0 +1,3 @@
+/* Page chrome comes from DashboardPage (@figlets/lib1/layout); panel styles live with the components
+   (src/dandi/dandi.css) or next to each panel. */
+body { margin: 0; min-height: 100vh; }

@@ -1,0 +1,87 @@
+/* Dandiset dashboard building blocks, on the figlets theme (--fg-* tokens from @figlets/lib1/layout). */
+
+.dd-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
+.dd-cell { min-width: 0; display: flex; flex-direction: column; }
+.dd-cell > .fg-panel { flex: 1 1 auto; }
+.dd-panel-body { min-height: 0; }
+@media (max-width: 900px) { .dd-grid { grid-template-columns: 1fr; } .dd-cell { grid-column: auto !important; } }
+
+.dd-dim { color: var(--fg-dim); }
+.dd-error { color: var(--fg-err); background: var(--fg-sunken); border: 1px solid var(--fg-line-strong); border-radius: 6px; padding: 6px 8px; }
+.dd-empty { color: var(--fg-dim); padding: 8px 0; }
+.dd-loading { display: flex; align-items: center; gap: 8px; color: var(--fg-dim); padding: 6px 0; }
+.dd-spinner { width: 12px; height: 12px; border: 2px solid var(--fg-line); border-top-color: var(--fg-accent); border-radius: 50%; animation: dd-spin 0.8s linear infinite; }
+@keyframes dd-spin { to { transform: rotate(360deg); } }
+.fg-root button.dd-link-btn, .dd-link-btn { background: none; border: none; padding: 0; color: var(--fg-link); cursor: pointer; font: inherit; }
+.fg-root button.dd-link-btn:hover { background: none; text-decoration: underline; }
+.dd-input { font: inherit; color: var(--fg-text); background: var(--fg-sunken); border: 1px solid var(--fg-line); border-radius: 6px; padding: 4px 8px; min-width: 0; }
+
+/* stat tiles */
+.dd-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 0; border: 1px solid var(--fg-line); border-radius: var(--fg-radius); overflow: hidden; }
+.dd-stat { background: var(--fg-surface); padding: 12px 14px; box-shadow: -1px 0 0 var(--fg-line), 0 -1px 0 var(--fg-line); }
+.dd-stat-value { font: 700 30px/1.05 var(--fg-font); font-stretch: 110%; letter-spacing: -0.02em; color: var(--fg-text); font-variant-numeric: tabular-nums; }
+.dd-stat-label { color: var(--fg-dim); font-size: 12.5px; margin-top: 6px; }
+
+/* bars */
+.dd-bars { display: flex; flex-direction: column; gap: 4px; }
+.dd-bar-row { display: grid; grid-template-columns: minmax(80px, 34%) 1fr auto; align-items: center; gap: 8px; }
+.dd-bar-row.clickable { cursor: pointer; }
+.dd-bar-row.clickable:hover .dd-bar-label { color: var(--fg-link); }
+.dd-bar-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dd-bar-track { height: 8px; background: var(--fg-sunken); border-radius: 0; overflow: hidden; }
+.dd-bar-fill { display: block; height: 100%; background: var(--fg-text); border-radius: 0; }
+.dd-bar-value { color: var(--fg-dim); font: 11.5px var(--fg-font-mono); font-variant-numeric: tabular-nums; min-width: 48px; text-align: right; }
+
+/* key-value, tags, text */
+.dd-kv { border-collapse: collapse; width: 100%; }
+.dd-kv th { text-align: left; color: var(--fg-dim); font-weight: 400; padding: 3px 12px 3px 0; vertical-align: top; white-space: nowrap; width: 1%; }
+.dd-kv td { padding: 3px 0; word-break: break-word; }
+.dd-tags { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0; }
+.dd-tag { font-size: 11px; padding: 1px 8px; border-radius: 999px; background: var(--fg-sunken); color: var(--fg-dim); border: 1px solid var(--fg-line); white-space: nowrap; }
+.dd-tag.small { font-size: 10px; padding: 0 5px; }
+.dd-description { margin: 0 0 4px; line-height: 1.6; max-width: 72ch; white-space: pre-wrap; display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
+.dd-description.open { display: block; }
+.dd-citation { color: var(--fg-dim); font-size: 12px; margin: 8px 0 0; }
+.dd-people, .dd-links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.dd-people li { display: flex; justify-content: space-between; gap: 12px; }
+.dd-person-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* tables */
+.dd-table-wrap { display: flex; flex-direction: column; gap: 6px; min-height: 0; height: 100%; }
+.dd-table-bar { display: flex; align-items: center; gap: 8px; }
+.dd-table-bar .dd-input { flex: 1; }
+.dd-table-scroll { overflow: auto; max-height: 420px; border: 1px solid var(--fg-line); border-radius: 6px; }
+.dd-table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.dd-table th { position: sticky; top: 0; background: var(--fg-surface); text-align: left; font-weight: 600; font-size: 12px; color: var(--fg-text); border-bottom: 1px solid var(--fg-text) !important; padding: 7px 10px; border-bottom: 1px solid var(--fg-line); cursor: pointer; user-select: none; white-space: nowrap; }
+.dd-table td { padding: 5px 10px; border-bottom: 1px solid var(--fg-line); white-space: nowrap; }
+.dd-table .num { text-align: right; }
+.dd-table tr.clickable { cursor: pointer; }
+.dd-table tr.clickable:hover td { background: var(--fg-accent-soft); }
+.dd-path { max-width: 420px; overflow: hidden; text-overflow: ellipsis; font-family: var(--fg-font-mono); font-size: 12px; }
+
+/* NWB tree */
+.dd-tree { list-style: none; margin: 0; }
+.dd-tree-row { display: flex; align-items: center; gap: 6px; padding: 2px 0; }
+.dd-tree-row.clickable { cursor: pointer; }
+.dd-tree-row.clickable:hover .dd-tree-name { color: var(--fg-link); }
+.dd-tree-caret { width: 10px; color: var(--fg-dim); }
+.dd-tree-name { font-family: var(--fg-font-mono); font-size: 12px; }
+
+/* video */
+.dd-video { display: flex; flex-direction: column; gap: 8px; }
+
+/* text files */
+.dd-markdown p { margin: 0 0 8px; }
+.dd-markdown h3, .dd-markdown h4, .dd-markdown h5 { margin: 10px 0 6px; font-size: 13px; }
+.dd-markdown ul { margin: 0 0 8px; padding-left: 18px; }
+.dd-markdown code, .dd-pre { font-family: var(--fg-font-mono); font-size: 12px; }
+.dd-pre { margin: 0; white-space: pre-wrap; color: var(--fg-text); }
+
+/* image gallery */
+.dd-gallery { display: flex; flex-wrap: wrap; gap: 10px; }
+.dd-gallery-item { display: flex; flex-direction: column; gap: 4px; text-decoration: none; color: inherit; }
+.dd-gallery-item:hover .dd-gallery-label { color: var(--fg-link); }
+.dd-gallery-label { font-size: 11px; color: var(--fg-dim); max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* a panel waiting to be scrolled into view */
+.dd-deferred { background: repeating-linear-gradient(-45deg, transparent 0 10px, var(--fg-plot-band) 10px 20px); border-radius: 6px; }

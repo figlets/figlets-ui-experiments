@@ -1,0 +1,35 @@
+/* UnitsTable and UnitDetails (units-ui.tsx); uses the theme's variables. */
+.fg-units { display: flex; flex-direction: column; min-height: 0; height: 100%; font-size: 12px; }
+.fg-units-empty { padding: 12px; font-size: 12px; }
+.fg-units-filters, .fg-units-bulk { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; padding: 6px 8px; border-bottom: 1px solid var(--fg-line); }
+.fg-units-filters input[type=search] { flex: 1 1 140px; min-width: 0; }
+.fg-units-cols { position: relative; }
+.fg-units-cols summary { list-style: none; cursor: pointer; font-size: 12px; padding: 2px 8px; border: 1px solid var(--fg-line); border-radius: 6px; background: var(--fg-sunken); }
+.fg-units-cols summary::after { content: " ▾"; }
+.fg-units-cols .menu { position: absolute; right: 0; top: calc(100% + 3px); z-index: 50; width: 220px; max-height: 300px; overflow: auto; background: var(--fg-overlay); border: 1px solid var(--fg-accent-line); border-radius: 8px; padding: 6px 8px; display: flex; flex-direction: column; gap: 2px; }
+.fg-units-cols .menu label { display: flex; gap: 6px; align-items: center; cursor: pointer; }
+.fg-units-tbl { flex: 1 1 auto; overflow: auto; min-height: 60px; }
+.fg-units table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.fg-units th { position: sticky; top: 0; background: var(--fg-surface); color: var(--fg-dim); font-weight: 500; text-align: right; padding: 3px 6px; cursor: pointer; white-space: nowrap; border-bottom: 1px solid var(--fg-line); }
+.fg-units th.sorted { color: var(--fg-text); }
+.fg-units th:hover { color: var(--fg-text); }
+.fg-units td { text-align: right; padding: 2px 6px; white-space: nowrap; border-bottom: 1px solid var(--fg-plot-band); }
+.fg-units .l { text-align: left; }
+.fg-units .ck { width: 22px; text-align: center; }
+.fg-units input[type=checkbox] { margin: 0; accent-color: var(--fg-focus); }
+.fg-units td i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 6px; }
+.fg-units tbody tr { cursor: pointer; }
+.fg-units tbody tr:hover td { background: var(--fg-sunken); }
+.fg-units tr.sel td { background: var(--fg-accent-soft) !important; }
+.fg-units tr.sel2 td { background: var(--fg-accent-soft) !important; }
+.fg-units tr.off td { opacity: 0.45; }
+.fg-unit { display: flex; flex-direction: column; gap: 8px; padding: 8px 10px; font-size: 12px; }
+.fg-unit-hd { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.fg-mgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 6px 14px; }
+.fg-mg .gh { font-size: 12px; font-weight: 600; color: var(--fg-text); margin-bottom: 2px; }
+.fg-mg .mr { display: flex; justify-content: space-between; gap: 8px; font-size: 11.5px; padding: 1px 0; border-bottom: 1px solid var(--fg-plot-band); }
+.fg-mg .mr span:first-child { color: var(--fg-dim); }
+.fg-plot .pt { margin-bottom: 3px; }
+.fg-plot canvas { background: var(--fg-plot-band); border-radius: 4px; }
+.fg-plot canvas + canvas { margin-top: 2px; }
+.fg-plot select { font-size: 11.5px; padding: 1px 4px; }
